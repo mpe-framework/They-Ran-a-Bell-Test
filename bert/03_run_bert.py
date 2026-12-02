@@ -55,7 +55,8 @@ print(f"{len(rows):,} pairs, {len(sents):,} sentences", flush=True)
 
 P = np.zeros((len(sents), 768), dtype=np.float16)
 dl = np.zeros(len(sents)); eps_direct = np.zeros(len(sents))
-i1_all = np.array([tok.vocab[rows[k[0]][1]] for k in keys]); i2_all = np.array([tok.vocab[rows[k[0]][2]] for k in keys])
+vocab = tok.vocab                              # build once: each tok.vocab call rebuilds the dict
+i1_all = np.array([vocab[rows[k[0]][1]] for k in keys]); i2_all = np.array([vocab[rows[k[0]][2]] for k in keys])
 ckpt = f"{out_dir}/sentences_partial.npz"
 start = 0
 if os.path.exists(ckpt):                       # resume a run that was stopped part-way

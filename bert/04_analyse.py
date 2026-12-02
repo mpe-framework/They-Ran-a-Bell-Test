@@ -52,6 +52,7 @@ eps, dl = S["eps"], S["dl"]
 index = {(int(r), x, y, c): i for i, (r, x, y, c) in enumerate(zip(S["row"], S["x"], S["y"], S["conn"]))}
 
 tok = BertTokenizer.from_pretrained("bert-base-uncased")
+vocab = tok.vocab                      # build once: each tok.vocab call rebuilds the dict
 m_ = BertForMaskedLM.from_pretrained("bert-base-uncased")
 W = m_.cls.predictions.decoder.weight.detach().numpy().astype(np.float64)
 bias = m_.cls.predictions.bias.detach().numpy().astype(np.float64)
@@ -108,7 +109,7 @@ res["M1"] = {"avg_cosine_between_pointers": avg_cos,
 cases = {"full": [], "similar": []}
 for r, row in enumerate(rows):
     o1, o2, adjs = row[1], row[2], row[3:8]
-    i1, i2 = tok.vocab[o1], tok.vocab[o2]
+    i1, i2 = vocab[o1], vocab[o2]
     dx = W[i1] - W[i2]; D = float(np.linalg.norm(dx)); db = float(bias[i1] - bias[i2])
     cos_m = abs(float(dx @ m_hat) / D); cos_pc = abs(float(dx @ pc1) / D)
     for x1, x2, x3 in itertools.permutations(adjs, 3):
