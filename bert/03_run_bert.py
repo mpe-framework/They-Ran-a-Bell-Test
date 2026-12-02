@@ -18,6 +18,7 @@ Run:  python3 03_run_bert.py <out_dir>     (reads out_dir/pairs_sample.tsv)
 Writes out_dir/sentences.npz (p as float16, dl, eps, eps_direct, keys) and prints timing.
 """
 import itertools
+import os
 import sys
 import time
 
@@ -54,9 +55,16 @@ print(f"{len(rows):,} pairs, {len(sents):,} sentences", flush=True)
 
 P = np.zeros((len(sents), 768), dtype=np.float16)
 dl = np.zeros(len(sents)); eps_direct = np.zeros(len(sents))
+i1_all = np.array([tok.vocab[rows[k[0]][1]] for k in keys]); i2_all = np.array([tok.vocab[rows[k[0]][2]] for k in keys])
+ckpt = f"{out_dir}/sentences_partial.npz"
+start = 0
+if os.path.exists(ckpt):                       # resume a run that was stopped part-way
+    c = np.load(ckpt)
+    start = int(c["done"]); P[:start] = c["P"][:start]; dl[:start] = c["dl"][:start]; eps_direct[:start] = c["eps_direct"][:start]
+    print(f"resuming at sentence {start:,}", flush=True)
 t0 = time.time()
 with torch.no_grad():
-    for s in range(0, len(sents), BATCH):
+    for s in range(start, len(sents), BATCH):
         enc = tok(sents[s:s + BATCH], return_tensors="pt", padding=True)
         hid = model.bert(**enc).last_hidden_state
         pos = (enc["input_ids"] == tok.mask_token_id).nonzero()
@@ -65,17 +73,16 @@ with torch.no_grad():
         p = model.cls.predictions.transform(h)
         logits = model.cls.predictions.decoder(p)                       # the model's own float32 path
         prob = torch.softmax(logits.double(), dim=-1)                   # float64 so tiny probabilities survive
-        p64 = p.double()
-        for b in range(p.shape[0]):
-            r = keys[s + b][0]
-            i1, i2 = tok.vocab[rows[r][1]], tok.vocab[rows[r][2]]
-            dl[s + b] = float(p64[b] @ (W[i1] - W[i2]) + (bias[i1] - bias[i2]))
-            a1, a2 = float(prob[b, i1]), float(prob[b, i2])
-            eps_direct[s + b] = (a1 - a2) / (a1 + a2)
-        P[s:s + p.shape[0]] = p.numpy().astype(np.float16)
-        if (s // BATCH) % 100 == 0:
-            done = s + p.shape[0]
-            print(f"  {done:,}/{len(sents):,}  {done / (time.time() - t0):.0f} sentences/s", flush=True)
+        n = p.shape[0]
+        i1 = torch.from_numpy(i1_all[s:s + n]); i2 = torch.from_numpy(i2_all[s:s + n])
+        dl[s:s + n] = ((p.double() * (W[i1] - W[i2])).sum(1) + (bias[i1] - bias[i2])).numpy()
+        a1 = prob[torch.arange(n), i1]; a2 = prob[torch.arange(n), i2]
+        eps_direct[s:s + n] = ((a1 - a2) / (a1 + a2)).numpy()
+        P[s:s + n] = p.numpy().astype(np.float16)
+        if (s // BATCH) % 50 == 0 or s + n == len(sents):
+            done = s + n
+            print(f"  {done:,}/{len(sents):,}  {(done - start) / (time.time() - t0):.0f} sentences/s", flush=True)
+            np.savez(ckpt, P=P, dl=dl, eps_direct=eps_direct, done=done)
 np.savez(f"{out_dir}/sentences.npz", P=P, dl=dl, eps=np.tanh(dl / 2), eps_direct=eps_direct,
          row=np.array([k[0] for k in keys]), x=np.array([k[1] for k in keys]), y=np.array([k[2] for k in keys]),
          conn=np.array([k[3] for k in keys]))
