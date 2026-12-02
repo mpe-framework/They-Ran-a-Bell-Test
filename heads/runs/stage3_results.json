@@ -1,0 +1,162 @@
+{
+ "n_near": 2000,
+ "n_far": 2000,
+ "C0_clean_vs_stage2_max": 4.4793077108806756e-05,
+ "C0_identity_ablation_max": 2.1219253540039062e-05,
+ "C3a_far_median_abs_change_all_heads": 4.005146771669388,
+ "C3a_far_median_abs_dl_clean": 5.169971704483032,
+ "C3a_far_share_flipped_sign": 0.2425,
+ "C3b_spearman_mean_abs_E": 0.9995699702596255,
+ "C3b_spearman_mean_signed_E": 0.8068483240897034,
+ "T1": {
+  "median_A_near": 9.659314721822739,
+  "median_A_far": 10.170747518539429,
+  "ratio": 0.9497153187821799,
+  "holds": true
+ },
+ "T2": {
+  "median_share_near": 0.08689900781420881,
+  "median_share_far": 0.059755437592525856,
+  "ratio": 1.4542443552463926,
+  "holds": false,
+  "share_with_any_opposing_head_near": 1.0,
+  "share_with_any_opposing_head_far": 1.0
+ },
+ "T3": {
+  "share_of_near_with_a_knowing_head": 0.831,
+  "testable": true,
+  "n_cases": 1662,
+  "share_overridden_primary": 0.19253910950661854,
+  "share_overridden_all_pairs": 0.5006191627993103,
+  "n_pairs_all": 86407,
+  "holds": false,
+  "share_of_far_with_a_knowing_head": 0.603
+ },
+ "median_abs_dl_near": 0.1701296865940094,
+ "per_layer": [
+  {
+   "layer": 0,
+   "median_abs_E_near": 0.001743122935295105,
+   "median_abs_E_far": 0.0020096302032470703,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.4415
+  },
+  {
+   "layer": 1,
+   "median_abs_E_near": 0.003310471773147583,
+   "median_abs_E_far": 0.003760099411010742,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.4365
+  },
+  {
+   "layer": 2,
+   "median_abs_E_near": 0.004676073789596558,
+   "median_abs_E_far": 0.005162358283996582,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.402
+  },
+  {
+   "layer": 3,
+   "median_abs_E_near": 0.0070530325174331665,
+   "median_abs_E_far": 0.007525444030761719,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.383
+  },
+  {
+   "layer": 4,
+   "median_abs_E_near": 0.013113066554069519,
+   "median_abs_E_far": 0.014125704765319824,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.374
+  },
+  {
+   "layer": 5,
+   "median_abs_E_near": 0.013223409652709961,
+   "median_abs_E_far": 0.014217138290405273,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.4125
+  },
+  {
+   "layer": 6,
+   "median_abs_E_near": 0.018334567546844482,
+   "median_abs_E_far": 0.019260644912719727,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.3895
+  },
+  {
+   "layer": 7,
+   "median_abs_E_near": 0.03687262535095215,
+   "median_abs_E_far": 0.03659820556640625,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.41
+  },
+  {
+   "layer": 8,
+   "median_abs_E_near": 0.057218052446842194,
+   "median_abs_E_far": 0.059163451194763184,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.3865
+  },
+  {
+   "layer": 9,
+   "median_abs_E_near": 0.06733434647321701,
+   "median_abs_E_far": 0.0704793930053711,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.4555
+  },
+  {
+   "layer": 10,
+   "median_abs_E_near": 0.06500834226608276,
+   "median_abs_E_far": 0.07205092906951904,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.569
+  },
+  {
+   "layer": 11,
+   "median_abs_E_near": 0.08880970254540443,
+   "median_abs_E_far": 0.09895014762878418,
+   "share_of_near_sentences_with_a_knowing_head_here": 0.509
+  }
+ ],
+ "top10_heads_by_mean_abs_E": [
+  {
+   "layer": 11,
+   "head": 11,
+   "mean_abs_E": 0.7679809698238969
+  },
+  {
+   "layer": 10,
+   "head": 9,
+   "mean_abs_E": 0.6219117749985308
+  },
+  {
+   "layer": 11,
+   "head": 7,
+   "mean_abs_E": 0.5197753089079633
+  },
+  {
+   "layer": 10,
+   "head": 1,
+   "mean_abs_E": 0.5162417836524547
+  },
+  {
+   "layer": 11,
+   "head": 8,
+   "mean_abs_E": 0.4899229233302176
+  },
+  {
+   "layer": 11,
+   "head": 5,
+   "mean_abs_E": 0.3204946517217904
+  },
+  {
+   "layer": 10,
+   "head": 5,
+   "mean_abs_E": 0.29374674935638906
+  },
+  {
+   "layer": 9,
+   "head": 6,
+   "mean_abs_E": 0.25502342605032025
+  },
+  {
+   "layer": 9,
+   "head": 0,
+   "mean_abs_E": 0.25273987419344485
+  },
+  {
+   "layer": 10,
+   "head": 4,
+   "mean_abs_E": 0.24261363721452653
+  }
+ ]
+}

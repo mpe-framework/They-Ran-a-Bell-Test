@@ -104,6 +104,14 @@ For more on the inside of a model (layers, the residual stream, steering vectors
 
 **Ablation.** Removing a part of a model (for example, replacing a head's output with its average) and measuring what changes. A causal test: it shows what a part does, not only what can be read from it.
 
+**Mean ablation.** Replacing a part's output with its average output over many inputs, then running the rest of the model. Gentler than setting it to zero, which may be a value the part never produces.
+
+**Near-flip, far.** In Stage 3: a sentence is near the flip line if its lean is under 1/6 either way (the model is between about 42% and 58%), and far if its lean is over 0.9 (more than 95% sure).
+
+**Activity, opposing head.** In Stage 3: activity is the total size of all heads' effects on the gap. An opposing head is one whose effect points against the model's final answer.
+
+**Hook.** A function PyTorch runs just before or after a part of a model. Used here to record or overwrite one head's output without editing the model's code.
+
 **Logit lens, J-lens.** Ways to read what a model "would say" from the middle of its stack, by passing a middle layer's vector through the output step. The logit lens assumes every layer speaks the same coordinates, which is often false in the middle layers. The Jacobian lens (Gurnee et al., 2026) corrects for that.
 
 *A word is defined where it is first needed. This page collects them.*

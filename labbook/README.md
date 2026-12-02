@@ -22,7 +22,7 @@ New terms are explained the first time they appear, and collected in [GLOSSARY.m
 | [03](03_the_diagnostic.md) | The diagnostic after the null, and why it is not evidence | Done |
 | [04](04_narrow_band_rerun.md) | The narrow-band rerun, pre-registered as PREREG_002 | Done, holds at the primary setting |
 | [05](05_stage2_bert.md) | Stage 2: the same measurements on BERT itself. Rates reproduce; the beam is real but barely touches the choice | Done, P4 holds, P5 fails |
-| [06](06_stage3_heads.md) | Stage 3: the heads that knew | In progress: predictions approved and committed, run under way |
+| [06](06_stage3_heads.md) | Stage 3: the heads that knew. A tug-of-war near the edge; the heads that "knew" are used, not overridden | Done, T1 holds, T2 and T3 fail |
 
 ## What You Need
 

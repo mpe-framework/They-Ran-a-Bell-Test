@@ -52,6 +52,36 @@ The full run saves a checkpoint as it goes and resumes from it if stopped.
 
 ## What Came Out
 
-[RESULTS PENDING]
+The build checks passed: the loop reproduced Stage 2's gaps to 4.5 × 10⁻⁵, and a do-nothing ablation changed nothing. Removing all 144 heads at once moved the gap on far sentences by a median of 4.0, against a typical gap of 5.2. Each head's effect was almost perfectly stable between two random halves of the sample (rank correlation 0.9996).
+
+| Prediction | Result | Verdict |
+| --- | --- | --- |
+| T1, tug-of-war | Total head activity near the flip line is 0.95 times its value far from it | **holds** |
+| T2, opposition | The strongest opposing head carries 1.45 times the share it carries far from the line; the line was 1.5 | **fails, narrowly** |
+| T3, overridden | The head that knew the other noun was weaker than its layer's median in 19% of cases; the line was 60% | **fails** |
+
+Near the flip line, the heads' pushes add up to about 57 times the gap that is left. Every sentence had heads pushing against the final answer. And the heads that "knew" the other noun were, four times out of five, *more* influential than a typical head in their layer.
+
+Full tables: [heads/RESULTS.md](../heads/RESULTS.md).
+
+## What It Means
+
+Near the edge, BERT is not shrugging. Its heads push as hard as they do when it is certain, in both directions, and the pushes almost cancel. That is what a thin margin looks like from inside: not weak forces, but strong ones nearly balanced.
+
+The picture the essay drew, of heads that held the right answer and were quietly ignored, is not what this measurement found. The heads whose own readout favored the other noun are working heads that lost the tug-of-war, not idle heads that were overruled. Removing them moves the answer.
+
+## What It Does Not Mean
+
+It does not settle the question of hidden knowledge. The readout used to decide which heads "knew" is crude. It also labels 60% of the sentences where BERT is more than 95% sure as having such a head, so it is not specific to the edge. It reads a head's output from an average starting point, through a lens that assumes all layers share coordinates, and no corrected lens (a tuned lens or Jacobian lens) was built for BERT here. Picking the strongest-reading head also tends to pick a big late-layer head, which tilts T3 against "overridden." The ablation results, T1 and T2, do not depend on the readout and are the firmer finding.
+
+It applies to one model, one puzzle, one kind of ablation (replacing with the mean) and one position (the hidden word).
+
+## Pitfalls
+
+**An ablation needs a reference.** "Removing" a head can mean setting its output to zero or to its average. Zero is a value the head may never produce, so it can break the model in ways the head never would. The average is gentler, but it has to be computed first, from a sample large enough to be stable. Here that took a separate clean pass over 20,000 sentences.
+
+**Batch only what really is the same shape.** Grouping sentences by token length removed all padding, so no attention mask was needed when stepping through the layers by hand. With padding, each manual layer call would need the right mask, and getting it wrong changes the answer silently.
+
+**Check the hand-built loop against the model's own output first.** Running BERT layer by layer, with hooks, is easy to get subtly wrong. The C0 check, which compares the loop's gap with Stage 2's for every sentence, is what makes the rest trustworthy.
 
 *Measure a part by removing it. A part that can be read is not yet a part that is used.*
