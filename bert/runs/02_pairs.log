@@ -1,0 +1,8 @@
+nouns 9,419  adjectives 19,862
+eligible pairs (share >= 5 adjectives): 1,816,262 (paper 866,108)
+similar subset: cosine >= 0.4987, 18,163 pairs
+distance over all eligible pairs: median 1.426, 5-95% [1.276, 1.583]
+wrote pairs_sample.tsv
+real	1m57.326s
+user	2m8.029s
+sys	0m9.825s

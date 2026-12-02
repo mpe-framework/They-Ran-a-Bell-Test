@@ -1,0 +1,21 @@
+articles: 241,787
+  0 articles tagged
+  20,000 articles tagged
+  40,000 articles tagged
+  60,000 articles tagged
+  80,000 articles tagged
+  100,000 articles tagged
+  120,000 articles tagged
+  140,000 articles tagged
+  160,000 articles tagged
+  180,000 articles tagged
+  200,000 articles tagged
+  220,000 articles tagged
+  240,000 articles tagged
+distinct phrases (before BERT-vocab noun filter): 251,893
+distinct phrases: 221,998 (paper 219,633)
+nouns: 9,419 (paper 9,521)   adjectives: 19,862 (paper 21,152)
+
+real	6m8.657s
+user	21m2.258s
+sys	0m45.769s

@@ -38,7 +38,7 @@ ai = {a: i for i, a in enumerate(adjs)}
 print(f"nouns {len(nouns):,}  adjectives {len(adjs):,}", flush=True)
 
 # shared-adjective counts for every noun pair: B (nouns x adjs, 0/1) times its transpose, in blocks
-B = np.zeros((len(nouns), len(adjs)), dtype=np.float32)
+B = np.zeros((len(nouns), len(adjs)), dtype=np.float32)   # ~0.75 GB; freed before BERT loads
 for i, n in enumerate(nouns):
     for a in cnt[n]:
         B[i, ai[a]] = 1
@@ -49,15 +49,19 @@ for s in range(0, len(nouns), 1000):
     keep = jj > ii + s
     pairs_i.append(ii[keep] + s); pairs_j.append(jj[keep])
 pi, pj = np.concatenate(pairs_i), np.concatenate(pairs_j)
+del B, S
 print(f"eligible pairs (share >= {K_ADJ} adjectives): {len(pi):,} (paper 866,108)", flush=True)
 
 tok = BertTokenizer.from_pretrained("bert-base-uncased")
 E = BertForMaskedLM.from_pretrained("bert-base-uncased").bert.embeddings.word_embeddings.weight.detach().numpy().astype(np.float64)
 ids = np.array([tok.vocab[n] for n in nouns])
 V = E[ids]
-dist = np.linalg.norm(V[pi] - V[pj], axis=1)
 Vn = V / np.linalg.norm(V, axis=1, keepdims=True)
-cos = np.einsum("nd,nd->n", Vn[pi], Vn[pj])
+dist, cos = np.empty(len(pi)), np.empty(len(pi))
+for s in range(0, len(pi), 100_000):                  # in chunks: all pairs at once needs ~20 GB
+    a, b = pi[s:s + 100_000], pj[s:s + 100_000]
+    dist[s:s + 100_000] = np.linalg.norm(V[a] - V[b], axis=1)
+    cos[s:s + 100_000] = np.einsum("nd,nd->n", Vn[a], Vn[b])
 cut = np.quantile(cos, 1 - TOP_FRAC)
 top = np.nonzero(cos >= cut)[0]
 print(f"similar subset: cosine >= {cut:.4f}, {len(top):,} pairs", flush=True)
