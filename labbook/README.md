@@ -21,13 +21,13 @@ New terms are explained the first time they appear, and collected in [GLOSSARY.m
 | [02](02_stage1_glass_toy.md) | Stage 1, the glass toy: the paper's equation by hand. The prediction failed | Done, null |
 | [03](03_the_diagnostic.md) | The diagnostic after the null, and why it is not evidence | Done |
 | [04](04_narrow_band_rerun.md) | The narrow-band rerun, pre-registered as PREREG_002 | Done, holds at the primary setting |
-| [05](05_stage2_bert.md) | Stage 2: the same measurements on BERT itself | In progress: run under way |
+| [05](05_stage2_bert.md) | Stage 2: the same measurements on BERT itself. Rates reproduce; the beam is real but barely touches the choice | Done, P4 holds, P5 fails |
 | 06 | Stage 3: the heads that knew | Awaiting approval of its predictions |
 
 ## What You Need
 
 - **Stages 1 and 1b:** Python 3 and NumPy. A laptop is enough; each run takes seconds to minutes.
-- **Stage 2:** Python 3, PyTorch, Hugging Face `transformers`, NLTK and pyarrow, about 2 GB of disk for the model and the Wikipedia text, and a few hours of CPU time for the full sample (or minutes for a smaller one).
+- **Stage 2:** Python 3, PyTorch, Hugging Face `transformers`, NLTK and pyarrow, about 2 GB of disk for the model and the Wikipedia text, and about half an hour of CPU time on four cores for the full sample (or minutes for a smaller one).
 
 ## What This Is Not
 

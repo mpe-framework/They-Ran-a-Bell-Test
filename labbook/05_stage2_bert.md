@@ -4,7 +4,7 @@
 
 ## What Was Done
 
-The paper's recipe was rebuilt from scratch: adjective-noun phrases from Simple English Wikipedia, noun pairs that share at least five adjectives, and the three-sentence puzzle for every ordering of three of those adjectives. A sample of 4,000 noun pairs (2,000 drawn from all pairs, 2,000 from the most similar 1%) gave 240,000 puzzles from 160,000 sentences, each run through bert-base-uncased on a CPU. The contextual rates were compared with the published ones, the paper's equation was checked on every real sentence, and the two remaining predictions of EXPERIMENTS.md, P4 and P5, were scored.
+The paper's recipe was rebuilt from scratch: adjective-noun phrases from Simple English Wikipedia, noun pairs that share at least five adjectives, and the three-sentence puzzle for every ordering of three of those adjectives. A sample of 4,000 noun pairs (2,000 drawn from all pairs, 2,000 from the most similar 1%) gave 240,000 puzzles from 160,000 sentences, each run through bert-base-uncased on a CPU. The contextual rates were compared with the published ones, the paper's equation was checked on every real sentence, and the two remaining predictions of EXPERIMENTS.md, P4 and P5, were scored. The rates reproduced closely. The beam is real (P4 holds), but it barely touches the choice, and alignment with it adds little (P5 fails).
 
 ## Why
 
@@ -55,7 +55,46 @@ BERT reads each sentence. The script takes BERT's vector at [MASK], passes it th
 
 ## What Came Out
 
-[RESULTS PENDING]
+**The puzzle reproduces.** The phrase table came out within about 1% of the paper's (221,998 phrases against 219,633). The contextual rates landed close to the published ones, slightly below in every case:
+
+| Sample | Sheaf-contextual | Published | CbD-contextual | Published |
+| --- | --- | --- | --- | --- |
+| All pairs | 0.119% | 0.148% | 69.4% | 71.1% |
+| Most similar 1% | 0.418% | 0.50% | 78.4% | 81.83% |
+
+The weak distance law reproduces too: distance explains 0.4% of the variation in SF across all pairs and 7.7% among the most similar (paper: 0.9% and 8.0%).
+
+**The equation holds on the real model.** On all 160,000 sentences, the paper's shortcut and BERT's own softmax agree to within 6.4 × 10⁻⁶, which is float32 rounding.
+
+**The beam is there.** The average cosine between pointers from different sentences is 0.42. Pointers chosen at random in 768 dimensions would give about 0. **P4 holds.**
+
+**The beam points the wrong way to matter.** The median |cos θ| between a real word line and the beam is 0.047, against about 0.03 for a random direction. Real word lines lie almost square to the beam.
+
+**Alignment adds little.** Adding alignment to distance raised R² for SF from 0.0041 to 0.0127 across all pairs (3 times as much, but still about 1%), and from 0.077 to 0.090 among similar pairs (1.18 times). P5 needed a rise of at least 50% in both. **P5 fails**, for SF and for Δ.
+
+**The gap itself predicts almost everything.** The size of Δl explains 87% of SF across all pairs and 91% among similar pairs.
+
+**Real distances sit in the toy's widest band.** Converted to toy units, real word distances run from about 1.4 to 1.7, inside the 1.0–2.0 band, and vary by only about 1.2× from the bottom of the range to the top.
+
+Full numbers: [bert/RESULTS.md](../bert/RESULTS.md).
+
+## A Guess That Was Wrong
+
+After seeing the results, one explanation looked obvious. The beam might be the direction every word vector shares, and a direction both words share cancels when one is subtracted from the other. A short script (`bert/exploratory_beam_vs_embeddings.py`, labeled as not pre-registered) checked it. The guess was wrong. The beam is not the words' shared direction (cosine −0.09). The noun vectors themselves lie almost square to the beam. The beam lives in directions the word table barely uses. It is recorded because a wrong guess, checked and dropped, is part of the work.
+
+## What It Means
+
+The paper's assumption is false as stated, since BERT's pointers do not point in every direction equally. But it does little harm here, for a geometric reason. Whatever the beam adds to a pointer, it adds almost equally to every noun's score, and a choice between two nouns only sees the difference. So the beam cannot explain the weak law.
+
+What decides contextuality is the gap, exactly as the paper's equation says. The gap is set sentence by sentence, by how the adjectives and the connective move the pointer along this particular word line. Distance hardly varies between real pairs, and the beam is nearly orthogonal to every word line, so neither one controls the gap. That is why the law is weak.
+
+The narrow-band toy had flagged this possibility. In its sweep, when word lines pointed in random directions, the beam effect mostly disappeared. BERT turned out to be in exactly that corner. The toy's primary setting, with angles spread evenly, does not describe the real model.
+
+## What It Does Not Mean
+
+It does not mean alignment never matters. P5 tested alignment with one global direction, the mean pointer. A direction tied to each sentence or each pair was not tested, and could behave differently. The results are for one model, one puzzle and one pair rule. The sample is 4,000 of 1.8 million eligible pairs: enough for tight rates, not enough to rule out rare structure. The pair rule differs from the paper's unknown one, which gave twice as many pairs; the rates still matched.
+
+And it says nothing about Stage 3. The heads that knew are a separate question.
 
 ## Pitfalls
 
