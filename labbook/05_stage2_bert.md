@@ -63,4 +63,8 @@ BERT reads each sentence. The script takes BERT's vector at [MASK], passes it th
 
 **Memory.** The first version of step 2 computed the distance for all 1.8 million pairs in one go and ran out of memory (it needed about 20 GB). The fix computes them in chunks of 100,000. The rule was not changed; the commit history shows both versions.
 
+**A long job that saves only at the end can lose everything.** The first full BERT run was stopped by a 30-minute limit on background jobs, just short of finishing, and had written nothing to disk. Its progress messages were also stuck in a pipe's buffer, so there was no way to see how far it had got. The fix: save a checkpoint every 50 batches, resume from it automatically, and print progress unbuffered (`python3 -u`).
+
+**A one-word property can hide a slow loop.** The second run stalled before its first batch. A stack dump (`py-spy dump --pid …`) showed why: in recent versions of `transformers`, `tok.vocab` rebuilds the whole 30,522-word dictionary on every call, and the script called it 320,000 times. Reading it once into a variable fixed it. When a script is slow, look at where it actually is before guessing.
+
 *Leave the toy when it has taught what it can. Then measure the real thing.*
