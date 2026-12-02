@@ -1,0 +1,5 @@
+cosine(mean pointer, mean noun vector):            -0.092
+median |cos(noun vector, mean pointer)|:            0.057
+median cos between two noun vectors (raw):          0.332
+noun vectors' component along the beam: mean -0.067, sd 0.065 (share of the mean that is common to all nouns: 0.511)
+median |cos(random noun difference, mean pointer)|: 0.044   (random direction in 768-d: about 0.029)
