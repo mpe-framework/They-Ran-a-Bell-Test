@@ -1,0 +1,7 @@
+D in [1.0,2.0]  A: sheaf 1.9% cbd 90.4% R2(SF|dist)=0.101  |  B: sheaf 0.1% cbd 73.7% R2(SF|dist)=0.005 R2(SF|dist+align)=0.422 R2(Delta|dist)=0.005 R2(Delta|dist+align)=0.299
+D in [0.05,0.1]  A: sheaf 100.0% cbd 100.0% R2(SF|dist)=0.111  |  B: sheaf 15.4% cbd 100.0% R2(SF|dist)=0.078 R2(SF|dist+align)=0.986 R2(Delta|dist)=0.079 R2(Delta|dist+align)=0.985
+D in [0.5,0.6]  A: sheaf 20.8% cbd 100.0% R2(SF|dist)=0.009  |  B: sheaf 0.9% cbd 99.2% R2(SF|dist)=0.000 R2(SF|dist+align)=0.845 R2(Delta|dist)=0.001 R2(Delta|dist+align)=0.823
+
+real	0m12.156s
+user	0m14.151s
+sys	0m0.644s

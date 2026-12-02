@@ -1,0 +1,11 @@
+PRIMARY  rho=0.8  c=0.5 db=0 theta=spread | C1err=1.4e-14 | rates A sheaf 63.4% cbd 94.0%  B sheaf 37.1% cbd 84.2% | SF R2 A=0.902 B=0.888 B+align=0.932 ceil=0.954 P1=True P2=False P3=True | Delta R2 A=0.822 B=0.888 B+align=0.930 P1=True P2=False P3=False
+sweep    rho=0.5  c=0.5 db=0 theta=spread | C1err=1.7e-14 | rates A sheaf 61.6% cbd 91.8%  B sheaf 37.3% cbd 83.6% | SF R2 A=0.917 B=0.891 B+align=0.934 ceil=0.953 P1=True P2=False P3=True | Delta R2 A=0.767 B=0.885 B+align=0.926 P1=True P2=False P3=False
+sweep    rho=0.95 c=0.5 db=0 theta=spread | C1err=1.1e-14 | rates A sheaf 66.4% cbd 96.4%  B sheaf 38.0% cbd 85.9% | SF R2 A=0.871 B=0.881 B+align=0.927 ceil=0.949 P1=True P2=False P3=False | Delta R2 A=0.866 B=0.883 B+align=0.928 P1=True P2=False P3=False
+sweep    rho=0.8  c=0.2 db=0 theta=spread | C1err=1.8e-14 | rates A sheaf 63.3% cbd 94.0%  B sheaf 44.3% cbd 88.9% | SF R2 A=0.903 B=0.895 B+align=0.933 ceil=0.944 P1=True P2=False P3=True | Delta R2 A=0.827 B=0.896 B+align=0.930 P1=True P2=False P3=False
+sweep    rho=0.8  c=0.8 db=0 theta=spread | C1err=3.5e-14 | rates A sheaf 62.9% cbd 94.0%  B sheaf 30.4% cbd 79.5% | SF R2 A=0.903 B=0.867 B+align=0.922 ceil=0.955 P1=True P2=False P3=True | Delta R2 A=0.816 B=0.867 B+align=0.922 P1=True P2=False P3=False
+sweep    rho=0.8  c=0.5 db=2 theta=spread | C1err=1.6e-14 | rates A sheaf 8.5% cbd 93.8%  B sheaf 7.1% cbd 84.2% | SF R2 A=0.206 B=0.370 B+align=0.386 ceil=0.927 P1=False P2=False P3=False | Delta R2 A=0.284 B=0.376 B+align=0.389 P1=False P2=False P3=False
+sweep    rho=0.8  c=0.5 db=0 theta=random | C1err=1.5e-14 | rates A sheaf 63.7% cbd 94.0%  B sheaf 60.6% cbd 94.1% | SF R2 A=0.904 B=0.896 B+align=0.907 ceil=0.934 P1=True P2=False P3=True | Delta R2 A=0.825 B=0.846 B+align=0.855 P1=True P2=False P3=False
+
+real	0m28.966s
+user	0m39.967s
+sys	0m1.597s
