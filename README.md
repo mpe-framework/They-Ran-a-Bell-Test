@@ -1,4 +1,4 @@
-# They Ran a Bell Test on a Language Model
+# They Ran a Bell Test on a Language Model.
 *Where the ghost sits when a machine chooses a word*
 
 **Troy Teno | November 2026, revised December 2026**
