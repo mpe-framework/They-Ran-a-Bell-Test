@@ -23,11 +23,13 @@ New terms are explained the first time they appear, and collected in [GLOSSARY.m
 | [04](04_narrow_band_rerun.md) | The narrow-band rerun, pre-registered as PREREG_002 | Done, holds at the primary setting |
 | [05](05_stage2_bert.md) | Stage 2: the same measurements on BERT itself. Rates reproduce; the beam is real but barely touches the choice | Done, P4 holds, P5 fails |
 | [06](06_stage3_heads.md) | Stage 3: the heads that knew. A tug-of-war near the edge; the heads that "knew" are used, not overridden | Done, T1 holds, T2 and T3 fail |
+| [07](07_where_this_stops.md) | Where this stops, for now: what was found, the reading, and the open questions | Paused here |
 
 ## What You Need
 
 - **Stages 1 and 1b:** Python 3 and NumPy. A laptop is enough; each run takes seconds to minutes.
 - **Stage 2:** Python 3, PyTorch, Hugging Face `transformers`, NLTK and pyarrow, about 2 GB of disk for the model and the Wikipedia text, and about half an hour of CPU time on four cores for the full sample (or minutes for a smaller one).
+- **Stage 3:** the same, plus the Stage 2 outputs, and about an hour of CPU time on four cores.
 
 ## What This Is Not
 
