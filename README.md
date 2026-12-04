@@ -134,7 +134,7 @@ The surveyed sheets are in there, in a sense. Nobody labeled them, and they are 
 
 A word with two senses, like "crane," has one point in the word table. The model tells the senses apart only later, as the word's internal state moves with the sentence around it. (Established: Ethayarajh, 2019)
 
-Even nonsense has slots. Ask a model what happened in "The blorg flurbled the snorble," and it will say who did what to whom. Syntax builds the slots before meaning arrives. The space in which contextuality is measured was built from slots too. (Reading)
+Even nonsense has slots: ask what happened in "The blorg flurbled the snorble," and a model will say who did what to whom. Syntax builds the slots before meaning arrives. (Reading)
 
 ## The Geometric Law
 
@@ -188,17 +188,13 @@ In spreadsheet terms, these are local views, each fine on its own, discarded whe
 
 ## The Experiment
 
-The assumption was tested in three stages, each with its predictions committed before it ran. The code, the predictions and every number are in this repository, and a step-by-step walkthrough is in the [lab book](labbook/).
+Tested in stages, each with its predictions committed before it ran. Full account: [RESULTS.md](RESULTS.md). Walkthrough: [lab book](labbook/).
 
-**Stage 1, the glass toy.** The researchers' setup was built in plain arithmetic, with every number visible: two word vectors, a sentence pointer for each of the three sentences, their exact equation for the odds, and their two tests. It was run twice, once with the pointers pointing in every direction and once crowded into a beam, with the distance between the words swept over four orders of magnitude. The equation checked out to rounding error. With no beam, distance predicted contextuality well (R² 0.90 for the sheaf measure). Inside the beam, it predicted just as well (0.89). The prediction that the beam would cut distance's power in half failed in all seven settings. That null stands. Across a range that wide, distance swamps everything else. (Established, for the toy: [toy/RESULTS.md](toy/RESULTS.md))
+**Stages 1 and 1b, the glass toy.** The setup rebuilt in plain arithmetic. Over a wide range of distances, distance swamps the beam, and that prediction failed. In narrow bands the angle mattered, but the gain vanished when the word line pointed in a random direction, as real ones turn out to. (Established, for the toy: [toy/RESULTS.md](toy/RESULTS.md))
 
-**Stage 1b, narrow bands.** Real noun pairs do not span four orders of magnitude. A second pre-registration confined the distance to narrow bands and fixed new thresholds and new seeds. At the primary setting, distance alone predicted almost nothing, and adding the angle between the beam and the word line raised R² by 0.40 to 0.92, depending on the band. With no beam, the angle added nothing. All three predictions held. The sweep also showed where this stops: when the word line points in a random direction, which in 768 dimensions is almost square to any beam, or when the two words carry random score offsets, the gain largely disappears. In the toy the beam enters the equation by construction, so this shows the idea hangs together. It does not show that BERT works this way. (Established, for the toy: [toy/PREREG_002.md](toy/PREREG_002.md), [toy/RESULTS.md](toy/RESULTS.md))
+**Stage 2, BERT.** The researchers' rates reproduced: 0.12 percent sheaf-contextual against 0.148, and 69 percent CbD-contextual against 71. The beam is real, but real word lines lie almost square to it, so it barely touches the choice. The gap decides, and each sentence sets the gap. (Established, for this sample: [bert/RESULTS.md](bert/RESULTS.md))
 
-**Stage 2, BERT.** The researchers' recipe was rebuilt from Simple English Wikipedia and run on BERT for 4,000 noun pairs, 240,000 cases. The rates came back close to theirs: 0.12 percent sheaf-contextual against 0.148, and 69 percent CbD-contextual against 71. Their equation held on every real sentence, to rounding error. The beam is there. The average cosine between pointers from different sentences is 0.42, far from the zero that pointing everywhere would give. But real word lines lie almost square to it, about as square as directions drawn at random. Whatever the beam adds to a pointer, it adds almost equally to both nouns, and a choice between two nouns cannot see it. Adding alignment to distance raised the explained share from 0.4 to 1.3 percent across all pairs, and from 7.7 to 9.0 percent among the most similar. The prediction needed a rise of half again in both, and it failed. The gap itself explains 87 to 91 percent. So the gap decides, as the equation says, but neither distance nor the beam sets the gap. It is set sentence by sentence, by how the clues move the pointer along this particular word line. The assumption is wrong as stated and does little harm, and the weak law is weak because what matters varies by sentence, not by pair. (Established, for this sample: [bert/RESULTS.md](bert/RESULTS.md))
-
-**Stage 3, the heads that knew.** Because BERT rescales its internal state after every layer, a head's contribution cannot simply be read off. Each of its 144 heads was measured by replacing its output with its average and watching the answer, on 2,000 sentences near the flip line and 2,000 far from it. Near the line, the heads push as hard as they do when the model is certain, in both directions, and the pushes nearly cancel, leaving a gap about one-sixtieth of their total. The edge is a tug-of-war, not a shrug. That prediction held. Opposing heads carried more of the load near the line, 1.45 times as much, short of the 1.5 set in advance. And the heads whose own readout favored the other noun were not idle heads that had been overruled. In four cases out of five, removing one moved the answer more than a typical head in its layer. They were working heads on the losing side. The prediction that they would be overridden failed. The readout that picks them out is crude, so this does not close the question, but it does not support the picture of knowledge quietly discarded. (Established, for this sample: [heads/RESULTS.md](heads/RESULTS.md))
-
-Interpretability tools such as the logit lens read the words a model is about to produce next. The Jacobian lens, introduced by Gurnee et al. (2026), reads which words a model's internal state is ready to put into words, correcting for the way coordinates drift between layers. These experiments work at the simplest level: the next word, between two choices.
+**Stage 3, the heads.** Near the flip line, BERT's heads push as hard as when it is certain, in both directions, and nearly cancel: a tug-of-war, not a shrug. The heads that favored the other noun were working heads on the losing side, not ignored ones. (Established, for this sample: [heads/RESULTS.md](heads/RESULTS.md))
 
 ## Perfect Geometry Decides Nothing
 
@@ -220,20 +216,6 @@ This essay points it at one more place: the beam, the angle and the heads that k
 
 It does not show that a language model is quantum, or that its contextuality is the contextuality of particles. It does not show that grammar is teleportation. It shows they can be drawn alike. It does not show that any theorem about quantum systems applies to a model's word vectors. The glass toy shows only that the beam idea is coherent; in the toy the beam is built in. The BERT results hold for one model, one puzzle and one sample, and they test alignment with one global direction only. Stage 3 measured heads by removing them, with one crude readout of what each head favors; nothing here shows that any head knows anything. A readable signal is not a used one. It does not explain why these models are as reasonable as they are; that question is still open. The equation is the researchers'. The one-direction point follows from it. The argument that the result should be expected, the question about the assumption, and the experiments are this essay's.
 
-## Five Experiments Left to Run
-
-The work pauses here. Five questions are left, each written so that anyone can pick it up. Everything needed to start is in this repository: the scripts that rebuild the 240,000 Stage 2 cases (`bert/01` to `03`, about half an hour on a laptop CPU), the Stage 3 ablation code (`heads/stage3_heads.py`), and the [lab book](labbook/), which walks through each step. The rules are the ones used throughout: write the prediction and the result that would count against it, commit that file, then write and run the code, and report the numbers whichever way they fall. (Proposed, all five)
-
-**1. Is it word frequency?** When the model must choose between *apple* and *strawberry*, does the more common word win more often than the sentence alone predicts? Part of this is already answered. Each word carries a fixed score offset, its bias, which is where a plain preference for common words would most simply live. Adding the difference in bias to distance raised the explained share by less than half a percentage point, so the fixed offset barely matters. Frequency could still live in the word vectors themselves. *Test:* count each noun's frequency in the same Wikipedia text (`bert/01_phrases.py` already reads it), then ask whether, among sentences with the same gap from the pointer, the more frequent noun wins more often. *Starting point:* the per-sentence gaps saved by `bert/03_run_bert.py`.
-
-**2. What in the sentence sets the needle?** The global beam was the wrong direction to check. Something in each sentence moves the pointer along each pair's word line. *Test:* swap the two clue words one at a time ("red" for "sliced," and so on) and measure how far each one moves the pointer along the word line, p · Δx. Predict in advance whether the clues add up (each moves the needle the same amount in every sentence) or interact. Non-additive clues would be a direct, mechanical picture of context in this puzzle. *Starting point:* `bert/03_run_bert.py`, which already builds the sentences and the pointers.
-
-**3. Is the edge easy to tip?** Stage 3 found strong forces that nearly cancel near the flip line. A state like that should tip with a small push. *Test:* add a small vector along the word line at the hidden word, at a chosen layer, and measure how often the choice flips, as a function of the clean gap. Predict that the flip rate falls steeply with the gap: easy at the edge, hard far from it. A flat rate would mean the edge is not special. *Starting point:* the hooks in `heads/stage3_heads.py`, which already overwrite the state at the hidden word.
-
-**4. Did the heads that "knew" really know?** Stage 3 found that heads favoring the other noun are working heads on the losing side, not ignored ones. But the readout that picked them out also flagged 60 percent of sentences where the model was sure, so it is a blunt instrument. *Test:* rebuild the readout with a lens trained for BERT (a tuned lens, or a Jacobian lens after Gurnee et al., 2026), require that it flag far sentences rarely, and rerun T3. Repeat with zero ablation and with resampling (replacing a head's output with its output on another sentence). *Starting point:* `heads/stage3_heads.py` and [heads/PREREG_003.md](heads/PREREG_003.md).
-
-**5. Does it travel?** Everything here is one model, bert-base-uncased, on one puzzle. *Test:* rerun Stages 2 and 3 on a larger BERT, and on a model that reads only left to right, where the hidden word becomes the last word. Predict whether the rates, the beam, the right-angle word lines and the tug-of-war reappear. *Starting point:* the model name is one line in each script; the left-to-right case needs the sentence template rewritten.
-
 ## The Ghost at the Edge
 
 *Cornering the Ghost* found the ghost at the one step nature never takes. This essay finds it in the same corner, at the one sheet the geometry cannot decide, and finds it smaller there, because in the machine someone holds the dial.
@@ -244,58 +226,6 @@ What finally settles a choice between two words that the sentence leaves truly b
 
 *The measurement is real. The equation is exact. The result is what should be expected. The ghost is at the edge where the choice flips.*
 
-## Reading and References
+## Further Work and References
 
-Abramsky (2013), "Relational databases and Bell's theorem," LNCS 8000, 13.
-
-Abramsky and Brandenburger (2011), "The sheaf-theoretic structure of non-locality and contextuality," *New Journal of Physics* 13, 113036.
-
-Abramsky and Coecke (2004), "A categorical semantics of quantum protocols," LICS.
-
-Bell (1964), *Physics* 1, 195.
-
-Clauser, Horne, Shimony and Holt (1969), "Proposed experiment to test local hidden-variable theories," *Physical Review Letters* 23, 880.
-
-Coecke, Sadrzadeh and Clark (2010), "Mathematical foundations for a compositional distributional model of meaning," *Linguistic Analysis* 36, 345.
-
-Devlin, Chang, Lee and Toutanova (2019), "BERT: Pre-training of deep bidirectional transformers for language understanding," NAACL 2019.
-
-Ethayarajh (2019), "How contextual are contextualized word representations?" EMNLP 2019.
-
-Fraser-Taliente, Kantamneni, Ong et al. (2026), "Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations," Anthropic, Transformer Circuits Thread, 7 May 2026.
-
-Grant and Wang (2026), "Gluing local contexts into global meaning: A sheaf-theoretic decomposition of transformer representations," ICLR 2026.
-
-Gurnee et al. (2026), "Verbalizable representations form a global workspace in language models," Anthropic, Transformer Circuits Thread, 6 July 2026 (transformer-circuits.pub/2026/workspace); arXiv:2607.15495.
-
-Halawi, Denain and Steinhardt (2023), "Overthinking the truth," arXiv:2307.09476.
-
-Hewitt and Manning (2019), "A structural probe for finding syntax in word representations," NAACL 2019.
-
-Javidnia (2026), "A gauge theory of superposition: Toward a sheaf-theoretic atlas of neural representations," arXiv:2603.00824 (preprint).
-
-Kim and de Marneffe (2013), "Deriving adjectival scales from continuous space word representations," EMNLP 2013.
-
-Lo, Sadrzadeh and Mansfield, "Quantum-like contextuality in large language models," *Proceedings of the Royal Society A* (2025), doi:10.1098/rspa.2024.0399; preprint arXiv:2412.16806.
-
-McGrath et al. (2023), "The Hydra effect," arXiv:2307.15771.
-
-Noether (1918), "Invariante Variationsprobleme."
-
-Osgood, Suci and Tannenbaum (1957), *The Measurement of Meaning*, University of Illinois Press.
-
-Pallier, Devauchelle and Dehaene (2011), "Cortical representation of the constituent structure of sentences," *PNAS* 108, 2522.
-
-Wang et al. (2022), "Interpretability in the wild," arXiv:2211.00593.
-
-Cornering the Ghost: github.com/mpe-framework/Cornering-the-Ghost
-
----
-
-**Companion essay:** [Cornering the Ghost](https://github.com/mpe-framework/Cornering-the-Ghost) — quantum teleportation and the arrival of now.
-
-**The experiments.** The original plan is [EXPERIMENTS.md](EXPERIMENTS.md), committed before anything was run. Later predictions are in dated files beside the code they test: [toy/](toy/), [bert/](bert/). Results, including the nulls, are in each folder's RESULTS.md.
-
-**The lab book.** A step-by-step walkthrough of every stage, written for someone learning to do this kind of work: [labbook/](labbook/).
-
-**Responses welcome.** If something here is wrong, a better source exists, or the experiment has been run elsewhere, start a conversation in [Discussions](https://github.com/mpe-framework/They-Ran-a-Bell-Test/discussions), or open an [issue](https://github.com/mpe-framework/They-Ran-a-Bell-Test/issues) for a specific correction. Every claim is labeled so the load-bearing ones are visible. Null results are as welcome as positive ones.
+Five experiments are left, each written so anyone can pick it up: word frequency; what in a sentence sets the pointer; whether the edge is easy to tip; whether the heads that "knew" really knew; whether any of it holds in other models. Tests and starting points: [RESULTS.md](RESULTS.md#five-experiments-left-to-run). (Proposed) References: [REFERENCES.md](REFERENCES.md).

@@ -52,13 +52,13 @@ The isotropy assumption is false as stated but does little harm: the beam is nea
 
 ## Paused (3 December 2026)
 
-The thread is paused at a clean point: the paper reproduced, the angle idea failed, the gap decides and each sentence sets it, and near the edge the heads are in a near-cancelling tug-of-war. Steering at the edge was not tested in this repo. Open questions are in labbook/07_where_this_stops.md and, written to be picked up, in README.md "Five Experiments Left to Run": (1) word frequency (bias Δb already shown to matter little; frequency in the vectors untested); (2) a sentence- or pair-specific direction; (3) steering at the edge; (4) a better lens for T3; (5) other models. On return: update the lab book, STATE, and essay together.
+The thread is paused at a clean point: the paper reproduced, the angle idea failed, the gap decides and each sentence sets it, and near the edge the heads are in a near-cancelling tug-of-war. Steering at the edge was not tested in this repo. Open questions are in labbook/07_where_this_stops.md and, written to be picked up, in RESULTS.md "Five Experiments Left to Run": (1) word frequency (bias Δb already shown to matter little; frequency in the vectors untested); (2) a sentence- or pair-specific direction; (3) steering at the edge; (4) a better lens for T3; (5) other models. On return: update the lab book, STATE, and essay together.
 
 ## Next steps
 
 - [x] Troy approved the essay; pushed as README.md (3 Dec 2026).
 - [x] PREREG_003 approved, committed, run.
-- [ ] Five follow-up experiments, each needing its own pre-registration before it runs: see README.md, "Five Experiments Left to Run".
+- [ ] Five follow-up experiments, each needing its own pre-registration before it runs: see RESULTS.md, "Five Experiments Left to Run".
 
 ## What this state does not establish
 

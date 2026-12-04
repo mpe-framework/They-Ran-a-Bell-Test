@@ -24,7 +24,7 @@ That near-cancellation is the same kind of state the companion repositories foun
 
 ## Open Questions
 
-Each would need its own pre-registration before it runs. The essay's section [Five Experiments Left to Run](../README.md#five-experiments-left-to-run) gives each one a test and a starting point in the code.
+Each would need its own pre-registration before it runs. The section [Five Experiments Left to Run](../RESULTS.md#five-experiments-left-to-run) gives each one a test and a starting point in the code.
 
 1. **How much of the choice is word frequency?** Part of it can be answered from Stage 2 already. Each word's fixed score offset, its bias, is where a plain preference for common words would most simply live. Adding the bias difference Δb to distance raised the explained share by less than half a percentage point (0.0041 to 0.0045, full sample), and the median |Δb| was 0.17, against gaps of about 5 on confident sentences. So the fixed offset barely matters. Frequency could still hide in the word vectors themselves (for example, if common words sit in a different part of the space) or in what the pointer has learned to favor. That has not been tested. A clean test: measure each noun's frequency in the training-like text and ask whether, at the same sentence, the more frequent noun wins more often than the gap from other terms predicts.
 
